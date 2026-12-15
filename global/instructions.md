@@ -5,6 +5,7 @@ Language rules live in `{{RULES_DIR}}`, one file per smell per language:
 - `csharp-<smell>{{RULES_EXT}}` — C# (`.cs`)
 - `typescript-<smell>{{RULES_EXT}}` — TypeScript and JavaScript (`.ts`, `.tsx`, `.js`, `.jsx`)
 - `sql-<smell>{{RULES_EXT}}` — SQL (`.sql`)
+- `fsharp-<smell>{{RULES_EXT}}` — F# (`.fs`, `.fsx`, `.fsi`)
 
 Each file has frontmatter with `globs` matching its language, and a short body: the smell,
 its signs, and the fix. Filenames and `name:` use the kebab-case smell slug, for example
@@ -18,7 +19,8 @@ When writing, reviewing, or refactoring code:
   code to satisfy a rule.
 - When you fix a smell, name the smell in the explanation and say what you changed.
 - Exit rules for **Imperative Loops**: prefer a functional or set-based style wherever the
-  language supports it. C# and TypeScript have full collection pipelines; SQL has no pipeline,
+  language supports it. C# and TypeScript have full collection pipelines; F# is
+  functional-first, with `List`/`Seq`/`Array` functions and recursion; SQL has no pipeline,
   so the set-based statement (joins, `GROUP BY`, window functions, recursive CTEs) is the
   functional equivalent and cursors or `WHILE` loops are the smell. A loop or cursor is
   justified by real side effects, early exits a pipeline would obscure, or a measured
