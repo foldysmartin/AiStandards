@@ -12,6 +12,8 @@ One shared set of skills, code-smell rules and global instructions, installed in
 
 Not managed: credentials, history, memory, settings, plugins, MCP config, built-in or synced skills. Files you add yourself to those folders are never touched.
 
+Not installed: `setup/<skill>/**` holds one-time setup guides and templates for a skill (for example `setup/stacked-pr-delivery/SETUP.md`). Read and apply them from this repo.
+
 ## Install
 
 Get the repo onto the machine (`git clone` or a zip download), then from its folder:

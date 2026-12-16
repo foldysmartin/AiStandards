@@ -59,6 +59,22 @@ test('global instructions use both placeholders', opts, () => {
   assert.ok(text.includes('{{RULES_EXT}}'));
 });
 
+test('every .json file under skills/ and setup/ parses', opts, () => {
+  const invalid = ['skills', 'setup']
+    .flatMap((dir) => walk(path.join(SRC, dir)))
+    .filter((f) => f.endsWith('.json'))
+    .filter((f) => {
+      try {
+        JSON.parse(fs.readFileSync(f, 'utf8'));
+        return false;
+      } catch {
+        return true;
+      }
+    })
+    .map((f) => path.relative(SRC, f));
+  assert.deepEqual(invalid, []);
+});
+
 test('skills carry no project-specific names or hardcoded origin/main', opts, () => {
   const offenders = walk(path.join(SRC, 'skills')).filter((f) =>
     /GreenField|GFP-|origin\/main/.test(fs.readFileSync(f, 'utf8')),
